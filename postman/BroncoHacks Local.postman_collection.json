@@ -7,7 +7,7 @@
   },
   "item": [
     {
-      "name": "GET /api/teams",
+      "name": "/api/teams",
       "request": {
         "method": "GET",
         "header": [],
@@ -68,13 +68,13 @@
       ]
     },
     {
-      "name": "POST /api/teams",
+      "name": "/api/teams",
       "request": {
         "method": "POST",
         "header": [],
         "body": {
           "mode": "raw",
-          "raw": "{\r\n  \"teamName\": \"TestTeam\",\r\n  \"userName\": \"testUser\"\r\n}",
+          "raw": "{\r\n  \"teamName\": \"Token Test Team\"\r\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -82,14 +82,13 @@
           }
         },
         "url": {
-          "raw": "{{baseUrl}}/api/teams/leave",
+          "raw": "{{baseUrl}}/api/teams",
           "host": [
             "{{baseUrl}}"
           ],
           "path": [
             "api",
-            "teams",
-            "leave"
+            "teams"
           ]
         }
       },
@@ -144,43 +143,15 @@
           ],
           "cookie": [],
           "body": "{\n  \"successful\": true,\n  \"message\": \"New team created successfully\",\n  \"data\": [\n    {\n      \"captain\": null,\n      \"members\": [],\n      \"teamName\": \"PostmanTeam\",\n      \"teamID\": 1,\n      \"inviteCode\": \"296A93D1-C\"\n    }\n  ]\n}"
-        }
-      ]
-    },
-    {
-      "name": "/api/teams",
-      "request": {
-        "method": "POST",
-        "header": [],
-        "body": {
-          "mode": "raw",
-          "raw": "{}",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          }
         },
-        "url": {
-          "raw": "{{baseUrl}}/api/teams",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "api",
-            "teams"
-          ]
-        }
-      },
-      "response": [
         {
-          "name": "Error - Missing team name",
+          "name": "/api/teams",
           "originalRequest": {
             "method": "POST",
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{}",
+              "raw": "{\r\n  \"teamName\": \"Token Test Team\"\r\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -198,29 +169,67 @@
               ]
             }
           },
-          "status": "OK",
-          "code": 200,
           "_postman_previewlanguage": "json",
           "header": [
             {
-              "key": "content-type",
+              "key": "Vary",
+              "value": "Origin"
+            },
+            {
+              "key": "Vary",
+              "value": "Access-Control-Request-Method"
+            },
+            {
+              "key": "Vary",
+              "value": "Access-Control-Request-Headers"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "X-XSS-Protection",
+              "value": "0"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache, no-store, max-age=0, must-revalidate"
+            },
+            {
+              "key": "Pragma",
+              "value": "no-cache"
+            },
+            {
+              "key": "Expires",
+              "value": "0"
+            },
+            {
+              "key": "X-Frame-Options",
+              "value": "DENY"
+            },
+            {
+              "key": "Content-Type",
               "value": "application/json"
             },
             {
-              "key": "transfer-encoding",
+              "key": "Transfer-Encoding",
               "value": "chunked"
             },
             {
-              "key": "date",
-              "value": "Thu, 08 Oct 2026 04:02:14 GMT"
+              "key": "Date",
+              "value": "Tue, 24 Nov 2026 00:55:40 GMT"
             },
             {
-              "key": "connection",
-              "value": "close"
+              "key": "Keep-Alive",
+              "value": "timeout=60"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
             }
           ],
           "cookie": [],
-          "body": "{\n  \"successful\": false,\n  \"message\": \"Team name cannot be blank\",\n  \"data\": null\n}"
+          "body": "{\n  \"successful\": true,\n  \"message\": \"New team created successfully\",\n  \"data\": [\n    {\n      \"captain\": null,\n      \"members\": [],\n      \"teamName\": \"Token Test Team\",\n      \"teamID\": 0,\n      \"inviteCode\": \"1C86E181-9\"\n    }\n  ]\n}"
         }
       ]
     },
@@ -231,7 +240,7 @@
         "header": [],
         "body": {
           "mode": "raw",
-          "raw": "{\r\n  \"inviteCode\": \"AC913CD3-1\",\r\n  \"newMemberName\": \"testUser\"\r\n}",
+          "raw": "{\r\n  \"inviteCode\": \"1C86E181-9\",\r\n  \"newMemberEmail\": \"test@gmail.com\"\r\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -304,6 +313,96 @@
           ],
           "cookie": [],
           "body": "{\n  \"successful\": true,\n  \"message\": \"User added to team successfully\",\n  \"data\": [\n    {\n      \"captain\": null,\n      \"members\": [\n        {\n          \"username\": \"testUser\",\n          \"email\": \"test@gmail.com\"\n        }\n      ],\n      \"teamName\": \"TestTeam\",\n      \"teamID\": 0,\n      \"inviteCode\": \"AC913CD3-1\"\n    }\n  ]\n}"
+        },
+        {
+          "name": "Success- User joined team with email",
+          "originalRequest": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"inviteCode\": \"1C86E181-9\",\r\n  \"newMemberEmail\": \"test@gmail.com\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/teams/join",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "teams",
+                "join"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Vary",
+              "value": "Origin"
+            },
+            {
+              "key": "Vary",
+              "value": "Access-Control-Request-Method"
+            },
+            {
+              "key": "Vary",
+              "value": "Access-Control-Request-Headers"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "X-XSS-Protection",
+              "value": "0"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache, no-store, max-age=0, must-revalidate"
+            },
+            {
+              "key": "Pragma",
+              "value": "no-cache"
+            },
+            {
+              "key": "Expires",
+              "value": "0"
+            },
+            {
+              "key": "X-Frame-Options",
+              "value": "DENY"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Date",
+              "value": "Tue, 24 Nov 2026 01:00:04 GMT"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=60"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"successful\": true,\n  \"message\": \"User added to team successfully\",\n  \"data\": [\n    {\n      \"captain\": null,\n      \"members\": [\n        {\n          \"name\": \"testUser\",\n          \"email\": \"test@gmail.com\"\n        },\n        {\n          \"name\": \"testUser\",\n          \"email\": \"test@gmail.com\"\n        }\n      ],\n      \"teamName\": \"Token Test Team\",\n      \"teamID\": 0,\n      \"inviteCode\": \"1C86E181-9\"\n    }\n  ]\n}"
         }
       ]
     },
@@ -389,12 +488,274 @@
           "body": "{\n  \"successful\": true,\n  \"message\": \"Left team successfully\",\n  \"data\": [\n    {\n      \"captain\": null,\n      \"members\": [],\n      \"teamName\": \"TestTeam\",\n      \"teamID\": 0,\n      \"inviteCode\": \"AC913CD3-1\"\n    }\n  ]\n}"
         }
       ]
+    },
+    {
+      "name": "/auth/signin",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Sign in successful\", function () {\r\n    pm.response.to.have.status(200);\r\n});\r\n\r\nconst response = pm.response.json();\r\npm.collectionVariables.set(\"token\", response.data.token);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"email\": \"test@gmail.com\",\r\n  \"password\": \"abc\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/auth/signin",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "auth",
+            "signin"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "Success - User signin",
+          "originalRequest": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"email\": \"test@gmail.com\",\r\n  \"password\": \"abc\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/signin",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "signin"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Vary",
+              "value": "Origin"
+            },
+            {
+              "key": "Vary",
+              "value": "Access-Control-Request-Method"
+            },
+            {
+              "key": "Vary",
+              "value": "Access-Control-Request-Headers"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "X-XSS-Protection",
+              "value": "0"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache, no-store, max-age=0, must-revalidate"
+            },
+            {
+              "key": "Pragma",
+              "value": "no-cache"
+            },
+            {
+              "key": "Expires",
+              "value": "0"
+            },
+            {
+              "key": "X-Frame-Options",
+              "value": "DENY"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Date",
+              "value": "Tue, 24 Nov 2026 00:42:26 GMT"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=60"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"successful\": true,\n  \"message\": \"Signed in successfully\",\n  \"data\": {\n    \"token\": \"example-jwt-token\"\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "/auth/signup",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"name\": \"Test User\",\r\n  \"email\": \"test_user@gmail.com\",\r\n  \"password\": \"Testpass123!\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/auth/signup",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "auth",
+            "signup"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "Success - User signup",
+          "originalRequest": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"name\": \"Test User\",\r\n  \"email\": \"test_user@gmail.com\",\r\n  \"password\": \"Testpass123!\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/signup",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "signup"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Vary",
+              "value": "Origin"
+            },
+            {
+              "key": "Vary",
+              "value": "Access-Control-Request-Method"
+            },
+            {
+              "key": "Vary",
+              "value": "Access-Control-Request-Headers"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "X-XSS-Protection",
+              "value": "0"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache, no-store, max-age=0, must-revalidate"
+            },
+            {
+              "key": "Pragma",
+              "value": "no-cache"
+            },
+            {
+              "key": "Expires",
+              "value": "0"
+            },
+            {
+              "key": "X-Frame-Options",
+              "value": "DENY"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Date",
+              "value": "Tue, 24 Nov 2026 01:05:40 GMT"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=60"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"successful\": true,\n  \"message\": \"Account created successfully\",\n  \"data\": null\n}"
+        }
+      ]
     }
   ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
   "variable": [
     {
       "key": "baseUrl",
       "value": ""
+    },
+    {
+      "key": "token",
+      "secret": true
     }
   ]
 }
