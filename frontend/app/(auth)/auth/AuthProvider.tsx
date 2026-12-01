@@ -25,7 +25,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const signIn = useCallback(async (request: SignInRequest) => {
-    const { token: newToken } = await authenticate(request);
+    const result = await authenticate(request);
+
+    if (result.ok === false) {
+      throw new Error(result.error.message);
+    }
+
+    const newToken = result.data.token;
     window.sessionStorage.setItem("authToken", newToken);
     setToken(newToken);
   }, []);
