@@ -24,7 +24,7 @@ describe("SignInPage submit states", () => {
         <SignInPage />
       </AuthProvider>
     );
-  });
+  }
 
   it("shows error state when submitting empty form", () => {
     renderSignInPage();
