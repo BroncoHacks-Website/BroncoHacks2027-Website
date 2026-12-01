@@ -11,6 +11,7 @@ import {
 
 type AuthContextValue = {
   isSignedIn: boolean;
+  isReady: boolean;
   signIn: (request: SignInRequest) => Promise<void>;
   signOut: () => void;
 };
@@ -19,19 +20,15 @@ const AuthContext = createContext<AuthContextValue | null>(null);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [token, setToken] = useState<string | null>(null);
+  const [isReady, setIsReady] = useState(false);
 
   useEffect(() => {
     setToken(window.sessionStorage.getItem("authToken"));
+    setIsReady(true);
   }, []);
 
   const signIn = useCallback(async (request: SignInRequest) => {
-    const result = await authenticate(request);
-
-    if (result.ok === false) {
-      throw new Error(result.error.message);
-    }
-
-    const newToken = result.data.token;
+    const { token: newToken } = await authenticate(request);
     window.sessionStorage.setItem("authToken", newToken);
     setToken(newToken);
   }, []);
@@ -42,8 +39,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const value = useMemo(
-    () => ({ isSignedIn: Boolean(token), signIn, signOut }),
-    [token, signIn, signOut],
+    () => ({ isSignedIn: Boolean(token), isReady, signIn, signOut }),
+    [token, isReady, signIn, signOut],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
