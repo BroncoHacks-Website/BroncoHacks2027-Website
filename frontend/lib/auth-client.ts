@@ -73,5 +73,5 @@ export async function signUp(request: SignUpRequest): Promise<void> {
 }
 
 export function isAuthenticated(): boolean {
-  return false;
+  return typeof window !== "undefined" && Boolean(window.sessionStorage.getItem("authToken"));
 }

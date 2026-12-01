@@ -1,11 +1,11 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { signIn } from "../../../lib/auth-client";
 import { useState } from "react";
 import AuthCard from "../auth/AuthCard";
 import AuthInput from "../auth/AuthInput";
 import AuthSubmitButton from "../auth/AuthSubmitButton";
+import { useAuth } from "../auth/AuthProvider";
 import {
   hasValidationErrors,
   SubmitState,
@@ -14,6 +14,7 @@ import {
 
 export default function SignInPage() {
   const router = useRouter();
+  const { signIn } = useAuth();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 

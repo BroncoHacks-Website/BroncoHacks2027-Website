@@ -1,6 +1,7 @@
 import { describe, expect, it, beforeEach, vi } from "vitest";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import SignInPage from "../../../app/(auth)/sign-in/page";
+import { AuthProvider } from "../../../app/(auth)/auth/AuthProvider";
 import { apiFetch } from "../../../lib/api-client";
 
 vi.mock("next/navigation", () => ({
@@ -14,10 +15,19 @@ vi.mock("../../../lib/api-client", () => ({
 describe("SignInPage submit states", () => {
   beforeEach(() => {
     localStorage.clear();
+    sessionStorage.clear();
   });
 
+  function renderSignInPage() {
+    return render(
+      <AuthProvider>
+        <SignInPage />
+      </AuthProvider>
+    );
+  }
+
   it("shows error state when submitting empty form", () => {
-    render(<SignInPage />);
+    renderSignInPage();
 
     fireEvent.click(screen.getByRole("button", { name: "Sign in" }));
 
@@ -29,7 +39,7 @@ describe("SignInPage submit states", () => {
   });
 
   it("shows submitting state and then success state", async () => {
-    render(<SignInPage />);
+    renderSignInPage();
 
     fireEvent.change(screen.getByPlaceholderText("you@example.com"), {
       target: { value: "ahmad@example.com" },
@@ -56,7 +66,7 @@ describe("SignInPage submit states", () => {
   });
 
   it("returns to idle state when user edits after an error", () => {
-    render(<SignInPage />);
+    renderSignInPage();
 
     fireEvent.click(screen.getByRole("button", { name: "Sign in" }));
 
@@ -77,7 +87,7 @@ describe("SignInPage submit states", () => {
     vi.mocked(apiFetch).mockRejectedValueOnce(
       new Error("Email or password incorrect")
     );
-    render(<SignInPage />);
+    renderSignInPage();
 
     fireEvent.change(screen.getByPlaceholderText("you@example.com"), {
       target: { value: "ahmad@example.com" },
